@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 
 const CustomerForm = ({ onAdd, onUpdate, editingCustomer }) => {
     const [name, setName] = useState("")
@@ -17,45 +17,25 @@ const CustomerForm = ({ onAdd, onUpdate, editingCustomer }) => {
         e.preventDefault()
 
         if (editingCustomer) {
-            onUpdate({
-                ...editingCustomer,
-                name,
-                email,
-                status,
-            });
+            onUpdate({ ...editingCustomer, name, email, status })
         } else {
-            onAdd({
-                id: Date.now(),
-                name,
-                email,
-                status,
-            })
+            onAdd({ id: Date.now(), name, email, status })
         }
 
         setName("")
         setEmail("")
         setStatus("ACTIVE")
-    };
+    }
 
     return (
         <form className="customer-form" onSubmit={handleSubmit}>
-            <h2>{editingCustomer ? "UPDATE CUSTOMER" : "ADD CUSTOMER"}</h2>
+            <h3>{editingCustomer ? "UPDATE PROJECT" : "ADD PROJECT"}</h3>
 
-            <input
-                type="text"
-                placeholder="CUSTOMER NAME"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-            />
+            <input type="text" placeholder="CUSTOMER NAME"
+                value={name} onChange={(e) => setName(e.target.value)} required />
 
-            <input
-                type="email"
-                placeholder="CUSTOMER EMAIL"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-            />
+            <input type="email" placeholder="CUSTOMER EMAIL"
+                value={email} onChange={(e) => setEmail(e.target.value)} required />
 
             <select value={status} onChange={(e) => setStatus(e.target.value)}>
                 <option>ACTIVE</option>
@@ -64,7 +44,7 @@ const CustomerForm = ({ onAdd, onUpdate, editingCustomer }) => {
             </select>
 
             <button type="submit">
-                {editingCustomer ? "UPDATE CUSTOMER" : "ADD CUSTOMER"}
+                {editingCustomer ? "UPDATE" : "ADD"}
             </button>
         </form>
     )

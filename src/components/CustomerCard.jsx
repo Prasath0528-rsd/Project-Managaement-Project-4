@@ -1,11 +1,11 @@
-const CustomerItem = ({ customer, onDelete, onEdit }) => {
+const CustomerCard = ({ customer, onDelete, onEdit }) => {
     return (
-        <div className="customer-item">
+        <div className="customer-item zoom-in">
             <h3>{customer.name}</h3>
             <p>{customer.email}</p>
-            <p>STATUS : {customer.status}</p>
+            <p>Status: {customer.status}</p>
 
-            <div style={{ display: "flex", gap: "8px", justifyContent: "center" }}>
+            <div className="btn-row">
                 <button onClick={() => onEdit(customer)}>EDIT</button>
                 <button onClick={() => onDelete(customer.id)}>DELETE</button>
             </div>
@@ -13,4 +13,4 @@ const CustomerItem = ({ customer, onDelete, onEdit }) => {
     )
 }
 
-export default CustomerItem
+export default CustomerCard

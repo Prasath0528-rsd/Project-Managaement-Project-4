@@ -1,12 +1,23 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
-const Navbar = () => {
+const Navbar = ({ setIsLoggedIn }) => {
+    const navigate = useNavigate()
+
+    const logout = () => {
+        setIsLoggedIn(false)
+        navigate("/")
+    }
+
     return (
         <div className="navbar">
-            <h2>PROJECT MANAGEMENT TOOL</h2>
+            <h2>PROJECT MANAGEMENT</h2>
             <div>
-                <Link to="/">LOGIN</Link>
-                <Link to="/signup">SIGNUP</Link>
+                <Link to="/home">HOME</Link>
+                <Link to="/about">ABOUT</Link>
+                <Link to="/contact">CONTACT</Link>
+                <Link to="/employees">EMPLOYEES</Link>
+                <Link to="/projects">PROJECTS</Link>
+                <button onClick={logout}>LOGOUT</button>
             </div>
         </div>
     )

@@ -1,37 +1,30 @@
-import { useNavigate } from "react-router-dom"
-import { useState } from "react"
+import { useNavigate, Link } from "react-router-dom"
 
-const Login = () => {
+const Login = ({ setIsLoggedIn }) => {
     const navigate = useNavigate()
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
 
     const handleLogin = (e) => {
-        e.preventDefault();
-        navigate("/dashboard")
+        e.preventDefault()
+        setIsLoggedIn(true)
+        navigate("/home")
     }
 
     return (
-        <div className="center-box">
-            <h1>WELCOME TO THE PROJECT MANAGEMENT TOOL</h1>
+        <div className="center-box fade-in">
+            <h1>LOGIN</h1>
 
             <form onSubmit={handleLogin}>
-                <input
-                    type="email"
-                    placeholder="EMAIL"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
-                <input
-                    type="password"
-                    placeholder="PASSWORD"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
+                <input type="email" placeholder="Email" required />
+                <input type="password" placeholder="Password" required />
                 <button type="submit">LOGIN</button>
             </form>
+
+            <p>
+                Don't have an account?{" "}
+                <Link to="/signup" style={{ color: "#00bcd4" }}>
+                    Sign Up
+                </Link>
+            </p>
         </div>
     )
 }
